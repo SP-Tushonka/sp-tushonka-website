@@ -19,6 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
     handleHashChange();
     window.addEventListener('hashchange', handleHashChange);
 
+    // Android user agents also contain "Linux".
+    if (/Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) {
+        document.getElementById('installerLink').href = 'https://patcher.sp-tushonka.com/SPTInstaller';
+    }
+
     const navLinks = document.querySelectorAll('header a[href^="#"]');
     navLinks.forEach(link => {
         link.addEventListener('click', event => {
